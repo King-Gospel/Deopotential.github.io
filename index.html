@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deo-Potential | Home</title>
+  <link rel="stylesheet" href="new.css"/>
+    <link rel="icon" href="pixabel.jpg" type="image/jpg">
+</head>
+<body>
+  <header>
+    <h1>Deo-Potential</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="n-about.html">About Us</a></li>
+        <li><a href="n-products.html">Products</a></li>
+        <!-- <li><a href="n-quiz.html">Quiz</a></li> -->
+        <li><a href="n-checkout.html">Checkout (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="home">
+    <section class="hero">
+      <h2>Welcome to Deo-Potential</h2>
+      <p>Your one-stop platform for quality educational resources, learning apps, and scholarship opportunities!</p>
+      <a href="n-products.html" class="btn">Explore Products</a>
+    </section>
+
+    <section class="highlights">
+      <div class="highlight">
+        <h3>Core Academic Content</h3>
+        <p>
+Course Materials
+Syllabus PDFs with learning outcomes
+Lecture slides (PPT/PDF)
+Video recordings of lectures (hosted on YouTube/Vimeo with transcripts)
+Interactive course calendars with deadlines
+Research Portal
+Published papers (PDFs with DOI links)
+Ongoing research projects with progress timelines
+Lab/Research team member profiles
+Grant/funding opportunities
+Resource Library
+Subject-specific cheat sheets
+Software tutorials (e.g., MATLAB, Python, LaTeX)
+Dataset repositories with usage guides</p>
+      </div>
+      <div class="highlight">
+        <h3>Interactive Tools</h3>
+        <p>
+Virtual Learning Aids
+Online calculators (e.g., physics/math equations)
+Molecular modeling simulations (JS-based tools like ChemDoodle)
+Programming sandboxes (e.g., Jupyter Notebook embeds)
+Quizzes & Self-Assessment
+HTML5 quizzes with instant feedback
+Flashcard systems (Anki-style)
+Interactive case studies (choose-your-own-adventure formats)
+.</p></div>
+<div class="highlight">
+   <h3>Community & Engagement</h3>
+<p>Student/Faculty Features
+"Meet the Team" bios with research interests
+Alumni success stories
+Student project galleries
+Events Section
+Conference/workshop schedules (embed Google Calendar)
+Seminar registration forms
+Archived event materials (slides/videos)
+Blog
+Research spotlights
+"How-to" guides (e.g., "Writing a Literature Review")
+Field-specific news aggregator</p>
+</div>
+<div class="highlight">
+  <h3>Administrative Essentials</h3>
+<p>Academic Policies
+Plagiarism guidelines
+Lab safety protocols
+Grading rubrics
+Support Services
+Writing center booking system
+Tutoring schedules
+Mental health resources
+FAQs
+"How to cite our research?"
+"Where to find lab equipment?"
+"Who to contact for...?</p>
+</div>
+<div class="highlight">
+  <h3>Technical Enhancements</h3>
+<p>Accessibility Features
+Dark mode toggle
+Screenreader-optimized layouts
+Downloadable audio versions of texts
+API Integrations
+Google Scholar profile sync
+ORCID iD verification
+PubMed publication feeds
+Analytics Dashboard (for admins)
+Most-downloaded papers
+Course material engagement heatmaps</p>
+</div>
+<div class="highlight">
+  <h3>Multimedia Elements</h3>
+<p>3D Models
+Embed interactive Sketchfab models (e.g., anatomical structures)
+Podcasts
+Interviews with researchers
+Infographics
+Research process timelines
+Data visualization explainers</p>
+</div>
+<div class="highlight">
+        <h3>📚 Quality Educational Materials</h3>
+        <p>We provide trusted academic resources including textbooks, past questions, and learning applications.</p>
+      </div>
+      <!-- <div class="highlight">
+        <h3>🎓 Win a Scholarship</h3>
+        <p>Take a quick quiz and stand a chance to win a 50% scholarship towards your school registration.</p>
+      </div> -->
+      <div class="highlight">
+        <h3>🛒 Easy & Secure Purchase</h3>
+        <p>Add items to cart and check out easily. Then send your payment receipt via WhatsApp.</p>
+      </div>
+</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Deo-Potential. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cart-count").textContent = cart.length;
+  </script>
+</body>
+</html>

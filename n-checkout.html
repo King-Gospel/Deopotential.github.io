@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout | Deo-Potential</title>
+  <link rel="stylesheet" href="new.css"/>
+    <link rel="icon" href="pixabel.jpg" type="image/jpg">
+</head>
+<body>
+  <header>
+    <h1>Deo-Potential</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="n-about.html">About Us</a></li>
+        <li><a href="n-products.html">Products</a></li>
+        <!-- <li><a href="n-quiz.html">Quiz</a></li> -->
+        <li><a href="n-checkout.html" class="active">Checkout (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="checkout">
+    <h2>Checkout</h2>
+    <div id="cart-items"></div>
+
+    <div class="checkout-summary">
+      <h3>Total: ₦<span id="total-price">0</span></h3>
+
+      <div class="payment-details">
+        <p><strong>Account Number:</strong> 9135420032</p>
+        <p><strong>Bank:</strong> Opay</p>
+        <p><strong>Account Name:</strong> Gladys Chidiogo Ifediorah</p>
+      </div>
+
+      <a
+        id="whatsapp-link"
+        class="whatsapp-button"
+        href="#"
+        target="_blank"
+      >Message Us on WhatsApp</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Deo-Potential. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartItemsContainer = document.getElementById("cart-items");
+    const totalPriceEl = document.getElementById("total-price");
+    const countSpan = document.getElementById("cart-count");
+    const whatsappLink = document.getElementById("whatsapp-link");
+
+    function updateCheckoutDisplay() {
+      cartItemsContainer.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+      } else {
+        cart.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "checkout-item";
+          div.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+              <p><strong>${item.name}</strong></p>
+              <p>₦${item.price}</p>
+              <button onclick="removeFromCart(${index})" class="remove-btn">Remove</button>
+            </div>
+          `;
+          cartItemsContainer.appendChild(div);
+          total += item.price;
+        });
+      }
+
+      totalPriceEl.textContent = total;
+      countSpan.textContent = cart.length;
+
+      const phone = "2349135420032"; 
+      const message = encodeURIComponent("Hi, I just made a payment to the account for the product I bought and will send the image of the receipt in few seconds.");
+      whatsappLink.href = `https://wa.me/${phone}?text=${message}`;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCheckoutDisplay();
+    }
+
+    updateCheckoutDisplay();
+  </script>
+</body>
+</html>

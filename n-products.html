@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Products | Deo-Potential</title>
+  <link rel="stylesheet" href="new.css"/>
+    <link rel="icon" href="pixabel.jpg" type="image/jpg">
+</head>
+<body>
+  <header>
+    <h1>Deo-Potential</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="n-about.html">About Us</a></li>
+        <li><a href="n-products.html" class="active">Products</a></li>
+        <!-- <li><a href="n-quiz.html">Quiz</a></li> -->
+        <li><a href="n-checkout.html">Checkout (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="products">
+    <h2>Academic Materials</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="maths.jpg" alt="Textbook 1"/>
+        <h3>Mathematics Textbook</h3>
+        <p>₦3,000</p>
+        <button onclick="addToCart({name: 'Mathematics Textbook', price: 3000, image: 'maths.jpg'})">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="waec.jpg" alt="WAEC App"/>
+        <h3>WAEC Practice App</h3>
+        <p>₦2,500</p>
+        <button onclick="addToCart({name: 'WAEC Practice App', price: 2500, image: 'waec.jpg'})">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="english.jpg" alt="English Book"/>
+        <h3>English Language Guide</h3>
+        <p>₦2,000</p>
+        <button onclick="addToCart({name: 'English Language Guide', price: 2000, image: 'english.jpg'})">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="jamb.jpg" alt="JAMB CBT"/>
+        <h3>JAMB CBT Software</h3>
+        <p>₦3,500</p>
+        <button onclick="addToCart({name: 'JAMB CBT Software', price: 3500, image: 'jamb.jpg'})">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Deo-Potential. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function addToCart(product) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Added to cart!");
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      document.getElementById("cart-count").textContent = cart.length;
+    }
+
+    updateCartCount();
+  </script>
+</body>
+</html>
